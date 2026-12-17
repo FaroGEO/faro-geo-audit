@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faro GEO Audit · open-source SEO + GEO audit skill for Claude</title>
+<meta name="description" content="An open-source Claude skill that audits a website for SEO and GEO: AI crawler access, structured data, content readable without JavaScript, and who AI names instead of you.">
+<meta property="og:title" content="Faro GEO Audit">
+<meta property="og:description" content="Can AI read your site, and does the web give AI a reason to name you? Open-source SEO + GEO audit skill for Claude.">
+<meta property="og:image" content="img/cover.jpg">
+<meta property="og:image:alt" content="Cover of a Faro GEO audit report">
+<link rel="icon" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#3a1620;--bmid:#7c2a3a;--cream:#faf8f5;--ink:#1a1613;--muted:#6b5f57;--line:#e6ddd2;--champ:#ffd9a0;--glow:#ffb37a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.08;margin:0}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.045em;font-size:21px;text-decoration:none}
+.logo svg{width:15px;height:22px}
+.hero{color:#fff;background:radial-gradient(55% 75% at 100% 100%,rgba(255,140,80,.55),transparent),linear-gradient(160deg,#3d1820,#2c1117);padding:28px 0 0;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center}
+nav .links{display:flex;gap:22px;font-size:14px}
+nav .links a{text-decoration:none;opacity:.8}nav .links a:hover{opacity:1}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:end;padding-top:84px}
+.eyebrow{color:var(--champ);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.hero h1{font-size:66px;font-weight:800;margin:18px 0 0;letter-spacing:-.05em}
+.hero h1 span{color:var(--champ)}
+.hero p.sub{font-size:19px;color:rgba(255,255,255,.82);margin:22px 0 0;max-width:520px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 72px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:99px;font-weight:700;font-size:15px;text-decoration:none}
+.btn.p{background:var(--champ);color:var(--wine)}.btn.s{border:1px solid rgba(255,255,255,.3);color:#fff}
+.btn.p:hover{background:#ffe6c0}.btn.s:hover{background:rgba(255,255,255,.08)}
+.shot{align-self:end;transform:translateY(1px)}
+.shot img{width:100%;display:block;border-radius:14px 14px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.35)}
+section{padding:96px 0}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bmid)}
+.h2{font-size:44px;font-weight:700;margin-top:12px;max-width:760px}
+.lead{font-size:18px;color:#433a33;max-width:700px;margin:18px 0 0}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.card .ix{font-size:12px;font-weight:700;color:var(--bmid)}
+.card h3{font-size:19px;margin:10px 0 8px}.card p{margin:0;font-size:14.5px;color:#4a413a}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split img{width:100%;border-radius:16px;border:1px solid var(--line);display:block}
+ul.ticks{list-style:none;padding:0;margin:24px 0 0}
+ul.ticks li{padding:10px 0 10px 34px;border-top:1px solid var(--line);position:relative}
+ul.ticks li:before{content:"✓";position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;background:#e3f1e8;color:#2f7a4f;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.dark{background:radial-gradient(50% 70% at 0% 0%,rgba(255,140,80,.22),transparent),var(--wine);color:#fff}
+.dark .kicker{color:var(--champ)}.dark .lead{color:rgba(255,255,255,.78)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px}
+.step b{display:inline-flex;width:30px;height:30px;border-radius:9px;background:var(--champ);color:var(--wine);align-items:center;justify-content:center;font-weight:800}
+.step h3{font-size:18px;margin:14px 0 6px;color:var(--champ)}.step p{margin:0;font-size:14px;color:rgba(255,255,255,.8)}
+pre{background:#1f1216;color:#f3e6da;border-radius:16px;padding:22px 24px;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto;margin:28px 0 0}
+pre .c{color:#a8968a}
+.example{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.example img{width:100%;border-radius:16px;border:1px solid var(--line);display:block}
+.big{font-size:84px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--wine)}
+.limits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .logo{color:var(--wine);font-size:18px}
+@media (max-width:900px){.hero-grid,.split,.example{grid-template-columns:1fr}.hero h1{font-size:46px}.checks,.steps,.limits{grid-template-columns:1fr 1fr}.h2{font-size:34px}nav .links{display:none}section{padding:72px 0}}
+@media (max-width:560px){.checks,.steps,.limits{grid-template-columns:1fr}.wrap{padding:0 20px}.hero h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="https://farogeo.it"><svg viewBox="0 0 22.5 32" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 0.6V2.4"/><path d="M7.2 5.6 11 2.4l3.8 3.2"/><path d="M7.2 5.6h7.6"/><path d="M8.6 5.6v1.2M13.8 5.6v1.2"/><path d="M7.4 6.8h7.2V10H7.4z"/><path d="M7.7 10 4.5 30.4M14.3 10l3.2 20.4"/><path d="M6.55 17.3h8.9M5.36 24.9h11.28"/><path d="M0.6 30.4h20.8"/><path stroke="#ffd9a0" d="M16.78 7.39 21.31 5.27M16.78 9.41 21.31 11.53"/></svg>Faro</a>
+      <div class="links"><a href="#checks">What it checks</a><a href="#how">How it works</a><a href="example/">Example</a><a href="https://github.com/farogeo/faro-geo-audit">GitHub</a></div>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Open-source skill for Claude</div>
+        <h1>Your site,<br><span>as AI sees it.</span></h1>
+        <p class="sub">A full SEO + GEO audit in one request. Can ChatGPT, Gemini, Claude and Perplexity read your site? And does the rest of the web give them a reason to name you?</p>
+        <div class="ctas">
+          <a class="btn p" href="https://github.com/farogeo/faro-geo-audit">Get it on GitHub →</a>
+          <a class="btn s" href="example/">See a real report</a>
+        </div>
+      </div>
+      <div class="shot"><img src="img/cover.jpg" alt="Cover of the farogeo.it audit report"></div>
+    </div>
+  </div>
+</header>
+
+<section id="checks">
+  <div class="wrap">
+    <div class="kicker">What it checks</div>
+    <h2 class="h2">Everything that decides whether an AI can name you.</h2>
+    <p class="lead">No API keys, no paid SEO tools. Plain HTTP, public DNS and Claude's own web search, the way we run it at Faro before every first call.</p>
+    <div class="checks">
+      <div class="card"><div class="ix">01</div><h3>Domain</h3><p>http, https, www and bare domain all landing on one URL. DNS records, HSTS, CSP and the rest of the security headers.</p></div>
+      <div class="card"><div class="ix">02</div><h3>AI crawlers</h3><p>robots.txt per user-agent, llms.txt, and how the site really answers GPTBot, ClaudeBot, PerplexityBot, Google-Extended and five more.</p></div>
+      <div class="card"><div class="ix">03</div><h3>Every page</h3><p>Titles, descriptions, canonicals, headings, OG tags and alt text, across every URL in the sitemap.</p></div>
+      <div class="card"><div class="ix">04</div><h3>Text without JavaScript</h3><p>AI crawlers don't run JS. The audit counts the words that are actually in the HTML and finds content that only exists after a fetch.</p></div>
+      <div class="card"><div class="ix">05</div><h3>Structured data</h3><p>JSON-LD types, whether they match what you sell, entity links in sameAs, dates that look real.</p></div>
+      <div class="card"><div class="ix">06</div><h3>Who shows up instead</h3><p>Brand searches and the questions your customers ask. For each one, who appears where you should be.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap split">
+    <img src="img/summary.jpg" alt="Report summary: score 74 with sub-scores">
+    <div>
+      <div class="kicker">What you get</div>
+      <h2 class="h2" style="font-size:38px">A report you can hand to a client.</h2>
+      <ul class="ticks">
+        <li>Score out of 100, with Technical, Content, Structured data, Authority and Visibility in AI</li>
+        <li>8-12 issues ranked by impact, each split into what we found, why it matters, how to fix it, evidence</li>
+        <li>A 90-day plan where every action points back to an issue</li>
+        <li>One self-contained HTML file plus an A4 PDF</li>
+        <li>English and Italian labels built in</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="how">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2 class="h2">Scripts collect the facts. Claude does the judging.</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Collect</h3><p><code>collect.py</code> crawls the sitemap, DNS, headers, robots, llms.txt and the AI bots into one JSON.</p></div>
+      <div class="step"><b>2</b><h3>Search</h3><p>Claude runs brand and category searches and notes who appears instead of the site.</p></div>
+      <div class="step"><b>3</b><h3>Judge</h3><p>Following <code>SKILL.md</code>, Claude picks the issues that matter, scores them and writes the fixes.</p></div>
+      <div class="step"><b>4</b><h3>Render</h3><p><code>build_report.py</code> turns the result into a branded HTML page and PDF.</p></div>
+    </div>
+<pre><span class="c"># Claude Code</span>
+git clone https://github.com/farogeo/faro-geo-audit
+cp -r faro-geo-audit/skill/faro-geo-audit ~/.claude/skills/
+pip install -r faro-geo-audit/skill/faro-geo-audit/scripts/requirements.txt && playwright install chromium
+
+<span class="c"># then just ask</span>
+"Run a GEO audit of example.com"</pre>
+  </div>
+</section>
+
+<section>
+  <div class="wrap example">
+    <a href="example/"><img src="img/issue.jpg" alt="Issue card from the farogeo.it report"></a>
+    <div>
+      <div class="kicker">Real example</div>
+      <div class="big" style="margin-top:14px">74<span style="font-size:28px;color:var(--muted);font-weight:600">/100</span></div>
+      <h2 style="font-size:30px;margin-top:14px">We audited ourselves first.</h2>
+      <p class="lead" style="font-size:16.5px">farogeo.it is clean on the technical side and weak exactly where it hurts most for a GEO company: off-site. Search «Faro GEO» and you get dental lamps and a city in Portugal. We publish the report as is.</p>
+      <div class="ctas" style="margin:26px 0 0"><a class="btn p" href="example/" style="background:var(--wine);color:#fff">Open the report →</a><a class="btn" href="example/faro-audit-farogeo.it.pdf" style="border:1px solid var(--line)">PDF</a></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Limits, honestly</div>
+    <div class="limits">
+      <div class="card"><h3>Search ≠ citations</h3><p>Web search shows where AI starts looking, not how often it names you. Real citation rates need the same questions asked to each engine, every week.</p></div>
+      <div class="card"><h3>User-agents, not IPs</h3><p>The crawler test sends the bots' user-agents. A CDN or firewall may still treat the real bots differently.</p></div>
+      <div class="card"><h3>Checklist, not traffic</h3><p>The score measures how well the site follows SEO and GEO practice. It doesn't measure visits.</p></div>
+    </div>
+    <p class="lead" style="margin-top:36px">Want the weekly measurement across ChatGPT, Gemini, Claude and Google AI Mode? That's what <a href="https://farogeo.it"><b>Faro</b></a> does.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="https://farogeo.it"><svg viewBox="0 0 22.5 32" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 0.6V2.4"/><path d="M7.2 5.6 11 2.4l3.8 3.2"/><path d="M7.2 5.6h7.6"/><path d="M8.6 5.6v1.2M13.8 5.6v1.2"/><path d="M7.4 6.8h7.2V10H7.4z"/><path d="M7.7 10 4.5 30.4M14.3 10l3.2 20.4"/><path d="M6.55 17.3h8.9M5.36 24.9h11.28"/><path d="M0.6 30.4h20.8"/><path stroke="#e0a85a" d="M16.78 7.39 21.31 5.27M16.78 9.41 21.31 11.53"/></svg>Faro</a>
+    <span>Made in Italy by Faro GEO · MIT licence · <a href="https://github.com/farogeo/faro-geo-audit">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

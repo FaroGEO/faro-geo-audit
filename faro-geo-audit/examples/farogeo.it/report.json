@@ -1,0 +1,164 @@
+{
+  "lang": "it",
+  "domain": "farogeo.it",
+  "client": "Faro GEO",
+  "date": "17 dicembre 2026",
+  "subtitle": "Faro analizza se stesso: lo stesso controllo che facciamo ai clienti, sul nostro sito.",
+  "pages_analysed": 52,
+  "screenshot": "home.jpg",
+  "verdict": "Il sito è pronto per le AI. Il brand, fuori dal sito, ancora no.",
+  "summary": "Tecnica, contenuti e dati strutturati sono sopra la media: 52 pagine pulite, crawler AI accolti uno per uno, FAQ marcate su 29 pagine. Il limite è fuori dal sito: cercando «Faro GEO» escono un'azienda di lampade dentali e la città di Faro, e sulle domande di settore compaiono Ahrefs, Semrush e Peec AI. Il lavoro dei prossimi 90 giorni è far esistere l'entità Faro GEO nel resto del web.",
+  "score": 74,
+  "subscores": {
+    "Tecnico": 92,
+    "Contenuti": 86,
+    "Dati strutturati": 80,
+    "Autorevolezza": 48,
+    "Visibilità nelle AI": 42
+  },
+  "strengths": [
+    {"title": "Un solo indirizzo, sempre in https", "text": "http, https, www e dominio nudo finiscono tutti su `https://farogeo.it/`. HSTS di 2 anni, CSP, X-Frame-Options e nosniff presenti."},
+    {"title": "Crawler AI accolti uno per uno", "text": "Il robots.txt è commentato in italiano e dà un gruppo a ogni crawler: GPTBot, ClaudeBot, PerplexityBot, Google-Extended e altri 24. Tutti gli 8 user-agent testati ricevono 200 senza challenge."},
+    {"title": "llms.txt vero, non decorativo", "text": "933 parole: cos'è Faro, per chi è, domande e risposte, link alle pagine chiave. È il riassunto che un assistente AI legge per primo."},
+    {"title": "Basi on-page senza eccezioni", "text": "52 pagine su 52 con title entro 60 caratteri, description entro 160, un solo H1 e canonical. Nessuna immagine senza alt."},
+    {"title": "Dati strutturati ricchi", "text": "Organization con `disambiguatingDescription`, Service, Product con prezzi, Person per i due fondatori, Article sulle guide e FAQPage su 29 pagine."},
+    {"title": "Testo leggibile senza JavaScript", "text": "Ogni pagina arriva già scritta nell'HTML: da 357 a 3.526 parole, 32.000 in tutto. La home pesa 20 KB compressa e risponde dalla cache Vercel."}
+  ],
+  "issues": [
+    {
+      "n": 1, "level": "critical", "area": "GEO · Visibilità",
+      "title": "Chi cerca «Faro GEO» o «farogeo» non trova farogeo.it",
+      "found": "Il 17 dicembre la ricerca «Faro GEO farogeo.it» restituisce FARO SpA (illuminazione dentale, Ornago), FARO Technologies, Faro Barcelona e pagine sui fari della Liguria. La ricerca esatta «farogeo» restituisce la voce Wikipedia della città di Faro e Faro Point in Sicilia. farogeo.it non compare in nessuna delle due.",
+      "why": "Quando un'AI cerca sul web per rispondere a «cos'è Faro GEO?» o «Faro GEO è affidabile?», parte da questi risultati. Se le prime fonti parlano di lampade dentali, l'AI o confonde le entità o dice di non avere informazioni. Per un'azienda che vende visibilità nelle AI è anche un problema di credibilità in call.",
+      "fix": [
+        "Usare sempre la forma «Faro GEO» (mai solo «Faro») su LinkedIn, Instagram, firme email, bio dei fondatori e comunicati.",
+        "Creare la voce Wikidata «Faro GEO» (istanza di: azienda; sito: farogeo.it; fondatori; sede) e aggiungerla a `sameAs`.",
+        "Aprire i profili che le AI citano per i software: Crunchbase, G2, Product Hunt, Capterra. Stesso nome, stessa descrizione di una riga.",
+        "Ottenere 3-5 menzioni esterne con il nome completo e il link: testate startup italiane, newsletter di marketing, podcast."
+      ],
+      "table": {
+        "head": ["Ricerca", "Cosa compare al posto di farogeo.it"],
+        "rows": [
+          ["Faro GEO farogeo.it", "FARO SpA (lampade dentali), FARO Technologies, Faro Barcelona, fari liguri"],
+          ["\"farogeo\"", "Wikipedia: Faro (Portogallo), Faro Point, FARO Geospatial Insights"]
+        ]
+      }
+    },
+    {
+      "n": 2, "level": "high", "area": "GEO · Visibilità",
+      "title": "Sulle domande che Faro tratta nelle guide, rispondono gli strumenti stranieri",
+      "found": "Il sito ha guide su esattamente questi temi (`/guide/comparire-su-chatgpt`, `/guide/verificare-se-chatgpt-ti-consiglia`, `/prezzi`). Nelle 4 ricerche di settore fatte, i primi risultati sono Ahrefs, Semrush, ClickUp, SEOptimer, Neil Patel, ainora.lt e le classifiche «migliori strumenti GEO». Faro non compare in nessuna, né come autore né dentro le classifiche.",
+      "why": "Le AI costruiscono le risposte del tipo «quale strumento per…» soprattutto da queste classifiche e dai siti grandi. Se Faro non è dentro le liste, non può essere consigliato, anche con guide migliori.",
+      "fix": [
+        "Scrivere agli autori delle 3-4 classifiche italiane più citate (rework.com, unite.ai, omidsaffari.com) chiedendo di provare Faro: è un prodotto italiano, il loro punto cieco.",
+        "Pubblicare una pagina di confronto onesta «Faro GEO e Ahrefs Brand Radar, Semrush, Peec AI: cosa cambia per un'attività italiana».",
+        "Pubblicare un dato originale (es. «quante attività italiane di un settore nominano le AI») che altri possano citare con il link.",
+        "Caricare queste 4 domande nel cruscotto Faro e misurare ogni settimana chi viene nominato."
+      ],
+      "table": {
+        "head": ["Domanda di settore", "Chi compare al posto di Faro"],
+        "rows": [
+          ["strumento per monitorare citazioni ChatGPT attività italiane", "Ahrefs, ClickUp, Fastweb, SEOptimer, Semrush"],
+          ["migliore agenzia GEO Italia", "RankTracker (Eskimoz), AppLabx, Team Lewis, Adsmurai, Reply"],
+          ["come comparire su ChatGPT per un'azienda italiana", "Neil Patel, SupportHost, ainora.lt, OpenAI (Business Hub)"],
+          ["software GEO visibilità AI prezzi Italia", "rework.com, Semrush, G2, SE Ranking, seocrawl.ai"]
+        ]
+      }
+    },
+    {
+      "n": 3, "level": "high", "area": "Autorevolezza",
+      "title": "L'entità Faro GEO ha un solo collegamento esterno: LinkedIn",
+      "found": "Lo schema Organization è curato (nome, alternateName, disambiguatingDescription) ma `sameAs` contiene solo la pagina LinkedIn aziendale. Mancano Instagram (@ilgabbianodelfaro), Wikidata, Crunchbase e qualsiasi profilo recensioni. Mancano anche indirizzo, telefono e `foundingDate`.",
+      "why": "`sameAs` è il modo in cui Google e le AI uniscono le informazioni sparse su un'azienda in un'unica entità. Con un solo link l'entità resta debole, ed è proprio il motivo per cui il nome si confonde con le altre «Faro» (problema 1).",
+      "fix": [
+        "Aggiungere a `sameAs` ogni profilo ufficiale esistente, a partire da Instagram e LinkedIn dei fondatori.",
+        "Aggiungere `foundingDate`, `address` (anche solo città e regione), `founder` collegato alle due Person già presenti.",
+        "Ogni nuovo profilo aperto per il problema 1 va aggiunto qui lo stesso giorno."
+      ],
+      "evidence": "\"sameAs\": [\"https://www.linkedin.com/company/faro-geoai/\"],\n\"email\": \"…@farogeo.it\",\n\"areaServed\": {\"@type\": \"Country\", \"name\": \"Italia\"}\n// address, telephone, foundingDate, founder: assenti"
+    },
+    {
+      "n": 4, "level": "medium", "area": "Tecnico",
+      "title": "/faq, /about, /contact e /pricing rispondono 404",
+      "found": "Le versioni italiane esistono (`/domande`, `/chi-siamo`, `/contatti`, `/prezzi`), ma gli indirizzi che molti digitano o che le AI ricostruiscono a memoria danno 404: `/faq`, `/about`, `/contact`, `/contacts`, `/pricing`.",
+      "why": "Le AI che aprono pagine su richiesta dell'utente (ChatGPT-User, Claude-User, Perplexity-User) a volte provano l'URL «standard». Un 404 su /pricing è una risposta persa su una domanda commerciale.",
+      "fix": [
+        "Redirect 301 su Vercel: `/faq` → `/domande`, `/about` → `/chi-siamo`, `/contact` e `/contacts` → `/contatti`, `/pricing` → `/prezzi`.",
+        "Dieci minuti in `next.config` o `vercel.json`."
+      ],
+      "evidence": "/faq       404\n/about     404\n/contact   404\n/contacts  404\n/pricing   404\n/domande   200   /chi-siamo 200   /contatti 200   /prezzi 200"
+    },
+    {
+      "n": 5, "level": "medium", "area": "Dati strutturati",
+      "title": "Le 10 novità hanno tutte la stessa data di modifica",
+      "found": "Le pagine `/novita/*` sono marcate come WebPage, con `datePublished` diverse (dal 29 settembre al 6 novembre) ma `dateModified` identica su tutte e 10: 2026-12-08.",
+      "why": "Una modifica nello stesso giorno su tutte le pagine sembra un aggiornamento automatico, non un contenuto rivisto: Google tende a ignorare queste date. Le novità sono anche contenuti datati che le AI usano per rispondere su «cosa fa Faro adesso».",
+      "fix": [
+        "Usare `dateModified` solo quando cambia il testo della singola novità.",
+        "Marcare le novità come `BlogPosting` (o `Article`) con `author` e `publisher`, come già avviene sul blog."
+      ]
+    },
+    {
+      "n": 6, "level": "medium", "area": "On-page",
+      "title": "26 pagine su 52 senza testo alternativo per l'immagine di anteprima",
+      "found": "Manca `og:image:alt` su tutte le 13 pagine `/domande/*`, sulle 10 `/novita/*`, sui 2 articoli del blog e su `/chi-siamo`. Le altre 26 lo hanno.",
+      "why": "È il testo che LinkedIn, WhatsApp e i lettori di schermo usano per descrivere l'anteprima. Basso impatto sul posizionamento, ma è l'unica eccezione in basi on-page altrimenti perfette.",
+      "fix": [
+        "Generare `og:image:alt` dal title della pagina nello stesso componente che crea l'immagine OG."
+      ]
+    },
+    {
+      "n": 7, "level": "medium", "area": "Dati strutturati",
+      "title": "La pagina contatti non dice di essere una pagina contatti",
+      "found": "`/contatti` ha solo BreadcrumbList. Nessun ContactPage, nessun `contactPoint` sull'Organization.",
+      "why": "Alla domanda «come contatto Faro GEO?» un'AI cerca un dato strutturato chiaro. Oggi deve dedurlo dal testo.",
+      "fix": [
+        "Aggiungere `@type: ContactPage` a `/contatti`.",
+        "Aggiungere all'Organization un `contactPoint` con `contactType: sales`, email e lingua `it`."
+      ]
+    },
+    {
+      "n": 8, "level": "medium", "area": "Dominio",
+      "title": "http://www.farogeo.it arriva a destinazione con due salti",
+      "found": "`http://www.farogeo.it` → 308 → `https://www.farogeo.it` → 308 → `https://farogeo.it`. Le altre tre varianti fanno un salto solo.",
+      "why": "Funziona, ma ogni salto in più è tempo e un'occasione di errore per i crawler. È il link che finisce nei vecchi biglietti da visita e nelle firme.",
+      "fix": [
+        "In Vercel impostare il redirect di `www` direttamente su `https://farogeo.it` anche per le richieste http."
+      ],
+      "evidence": "http://www.farogeo.it/   308\nhttps://www.farogeo.it/  308\nhttps://farogeo.it/      200"
+    }
+  ],
+  "plan": {
+    "w1": [
+      {"n": 4, "text": "Redirect 301 per /faq, /about, /contact, /pricing"},
+      {"n": 8, "text": "Un solo salto da http://www"},
+      {"n": 6, "text": "og:image:alt automatico"},
+      {"n": 7, "text": "ContactPage e contactPoint"}
+    ],
+    "d30": [
+      {"n": 1, "text": "Nome «Faro GEO» uniforme su tutti i profili"},
+      {"n": 1, "text": "Voce Wikidata"},
+      {"n": 3, "text": "sameAs, foundingDate, address, founder"},
+      {"n": 5, "text": "Novità come BlogPosting con date vere"}
+    ],
+    "d60": [
+      {"n": 1, "text": "Profili Crunchbase, G2, Product Hunt"},
+      {"n": 2, "text": "Pagina di confronto con gli strumenti stranieri"},
+      {"n": 2, "text": "Contatto con gli autori delle classifiche GEO"}
+    ],
+    "d90": [
+      {"n": 2, "text": "Dato originale citabile sulle attività italiane"},
+      {"n": 1, "text": "3-5 menzioni esterne con nome e link"},
+      {"n": 2, "text": "Confronto settimanale nel cruscotto Faro"}
+    ]
+  },
+  "limits": [
+    "Le ricerche sono fatte con un motore web il 17 dicembre 2026: indicano da dove partono le AI quando cercano, non quanto citano Faro. Per le percentuali vere serve un giro del cruscotto sui 4 motori.",
+    "Il test dei crawler usa lo user-agent, non gli IP reali dei bot: Vercel o un WAF possono comportarsi in modo diverso.",
+    "Analizzate le 52 pagine in sitemap; l'area clienti (/dashboard) è esclusa per scelta del robots.txt."
+  ],
+  "next_steps": [
+    "Fare la settimana 1 in un pomeriggio: sono tutte modifiche di codice.",
+    "Caricare nel cruscotto Faro le 4 domande del problema 2 più 6 domande sul brand, e ripetere questa analisi a metà marzo per confrontare."
+  ]
+}
